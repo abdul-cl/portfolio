@@ -9,8 +9,10 @@
 // ─────────────────────────────────────────────────────────────
 
 export const content = {
-  // Base URL once hosted (used for share-link previews). ✏️ set after deploying
-  siteUrl: 'https://your-site.example',
+  // Live address (link previews need full URLs) and what previews show.
+  siteUrl: 'https://www.abdul-mughal.com',
+  description: 'Abdul’s personal portfolio',
+  previewImage: 'assets/og.jpg',        // 1200×630 card; redraw with tools/og-image.ps1
 
   owner: {
     name: 'Abdul Mughal',

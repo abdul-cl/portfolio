@@ -293,7 +293,7 @@ html.intro .boot {
 }
 @media (max-width: 700px) {
   /* phones: words stacked and centred, sitting just above the wave */
-  .boot-logo { top: auto; bottom: 46%; right: 50%; transform: translate(50%, 10px); align-items: center; gap: 14px; }
+  .boot-logo { top: auto; bottom: 56%; right: 50%; transform: translate(50%, 10px); align-items: center; gap: 14px; }
   .boot.name-on .boot-logo { transform: translate(50%, 0); }
   .boot-name.is-drawn { flex-direction: column; gap: 14px; }
   .boot-name.is-drawn svg { height: min(8.5vw, 40px); max-width: 84vw; }

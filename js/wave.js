@@ -17,6 +17,15 @@ const RIBBONS = [
   { amp: 0.055, freq: 1.9, speed: -0.07, phase: 5.2, width: 0.010, alpha: 0.22 },
 ];
 
+// How the waves are framed on a w×h screen.
+// Phones (under 700px wide) draw the waves as if the screen were ZOOM_WIDTH wide and show
+// the middle of it, so they look zoomed in instead of squeezed. Wider screens are untouched.
+const ZOOM_WIDTH = 860;
+export function waveView(w, h) {
+  const W = w < 700 ? Math.max(w, ZOOM_WIDTH) : w;   // virtual drawing width
+  return { W, dx: (W - w) / 2, A: Math.min(h, W * 0.9) };
+}
+
 export function startWave(canvas, opts) {
   const ctx = canvas.getContext('2d');
   let a = hexToRgb(opts.a), b = hexToRgb(opts.b);
@@ -37,8 +46,8 @@ export function startWave(canvas, opts) {
   }
 
   function y(x, r, t, offset) {
-    const u = x / w;
-    const A = Math.min(h, w * 0.9);   // keep waves gentle on tall phone screens
+    const { W, dx, A } = waveView(w, h);
+    const u = (x + dx) / W;
     return h * 0.58 + A * offset +
       A * r.amp * Math.sin(u * Math.PI * r.freq + t * r.speed + r.phase) +
       A * r.amp * 0.45 * Math.sin(u * Math.PI * r.freq * 2.1 - t * r.speed * 1.4 + r.phase * 0.5);

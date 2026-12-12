@@ -1,0 +1,32 @@
+/* Quick view: plain, fast, printable. Same type family as the menu. */
+:root { --ink: #101828; --muted: #5b6577; --accent: #0b3d91; --line: #dfe4ee; }
+* { box-sizing: border-box; }
+body {
+  margin: 0; background: #f6f8fc; color: var(--ink);
+  font: 300 17px/1.65 'M PLUS Rounded 1c', 'Segoe UI', system-ui, sans-serif;
+}
+main { max-width: 760px; margin: 0 auto; padding: 40px 24px 80px; }
+a { color: var(--accent); text-underline-offset: 3px; }
+a:hover { text-decoration-thickness: 2px; }
+.back { font-size: 14px; margin: 0 0 36px; }
+h1 { font-size: 40px; font-weight: 700; line-height: 1.1; margin: 0; letter-spacing: -.01em; }
+.role { font-size: 20px; font-weight: 500; margin: 6px 0 12px; color: var(--accent); }
+.contact { display: flex; flex-wrap: wrap; gap: 8px 20px; font-weight: 500; margin: 18px 0 6px; }
+.muted { color: var(--muted); }
+h2 { font-size: 22px; font-weight: 700; margin: 56px 0 18px; padding-bottom: 8px; border-bottom: 2px solid var(--line); }
+h3 { font-size: 21px; font-weight: 700; margin: 0 0 4px; }
+h4 { font-size: 15px; font-weight: 700; margin: 16px 0 4px; }
+.project { padding: 22px 0 26px; border-bottom: 1px solid var(--line); }
+.project:last-child { border-bottom: 0; }
+.pitch { font-weight: 500; margin: 0 0 12px; }
+.chips { display: flex; flex-wrap: wrap; gap: 6px; list-style: none; padding: 0; margin: 0 0 14px; }
+.chips li { font-size: 13px; padding: 3px 10px; border-radius: 999px; background: #e7edf8; color: var(--accent); font-weight: 500; }
+dl { display: grid; grid-template-columns: max-content 1fr; gap: 6px 18px; margin: 0; }
+dt { color: var(--muted); font-weight: 500; }
+dd { margin: 0; }
+ul { padding-left: 20px; margin: 0; }
+.links { display: flex; flex-wrap: wrap; gap: 18px; font-weight: 500; margin: 16px 0 0; }
+.trophies { list-style: none; padding: 0; }
+.trophies li { margin-bottom: 12px; }
+@media (max-width: 560px) { dl { grid-template-columns: 1fr; } dt { margin-top: 6px; } h1 { font-size: 32px; } }
+@media print { .back, .links a[href^="index.html"] { display: none; } body { background: #fff; } }

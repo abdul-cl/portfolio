@@ -1,0 +1,99 @@
+// Animated ribbon wave on a gradient. Canvas 2D, no dependencies.
+// startWave(canvas, { a, b, reduced }) -> { setColors(a, b), setReduced(bool) }
+
+function hexToRgb(hex) {
+  const n = parseInt(hex.replace('#', ''), 16);
+  return [(n >> 16) & 255, (n >> 8) & 255, n & 255];
+}
+const mix = (c1, c2, t) => c1.map((v, i) => Math.round(v + (c2[i] - v) * t));
+const rgb = (c, a = 1) => `rgba(${c[0]},${c[1]},${c[2]},${a})`;
+
+// Each ribbon: a band between two closely related sine sums.
+const RIBBONS = [
+  { amp: 0.060, freq: 1.6, speed: 0.18, phase: 0.0, width: 0.050, alpha: 0.10 },
+  { amp: 0.045, freq: 2.3, speed: -0.13, phase: 1.7, width: 0.030, alpha: 0.12 },
+  { amp: 0.075, freq: 1.1, speed: 0.09, phase: 3.1, width: 0.070, alpha: 0.07 },
+  { amp: 0.035, freq: 3.0, speed: 0.22, phase: 4.4, width: 0.018, alpha: 0.16 },
+  { amp: 0.055, freq: 1.9, speed: -0.07, phase: 5.2, width: 0.010, alpha: 0.22 },
+];
+
+export function startWave(canvas, opts) {
+  const ctx = canvas.getContext('2d');
+  let a = hexToRgb(opts.a), b = hexToRgb(opts.b);
+  let reduced = !!opts.reduced;
+  let w = 0, h = 0, dpr = 1, raf = 0, t0 = performance.now();
+
+  function resize() {
+    dpr = Math.min(window.devicePixelRatio || 1, 2);
+    w = canvas.clientWidth; h = canvas.clientHeight;
+    canvas.width = Math.round(w * dpr); canvas.height = Math.round(h * dpr);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    if (reduced) draw(0);
+  }
+
+  function y(x, r, t, offset) {
+    const u = x / w;
+    const A = Math.min(h, w * 0.9);   // keep waves gentle on tall phone screens
+    return h * 0.58 + A * offset +
+      A * r.amp * Math.sin(u * Math.PI * r.freq + t * r.speed + r.phase) +
+      A * r.amp * 0.45 * Math.sin(u * Math.PI * r.freq * 2.1 - t * r.speed * 1.4 + r.phase * 0.5);
+  }
+
+  function draw(t) {
+    // background: deep at top and bottom, brighter band through the middle
+    const g = ctx.createLinearGradient(0, 0, 0, h);
+    g.addColorStop(0, rgb(mix(a, [0, 0, 0], 0.35)));
+    g.addColorStop(0.55, rgb(mix(a, b, 0.38)));
+    g.addColorStop(1, rgb(mix(a, [0, 0, 0], 0.5)));
+    ctx.fillStyle = g;
+    ctx.fillRect(0, 0, w, h);
+
+    // soft light bloom behind the waves
+    const rg = ctx.createRadialGradient(w * 0.35, h * 0.55, 0, w * 0.35, h * 0.55, Math.max(w, h) * 0.7);
+    rg.addColorStop(0, rgb(b, 0.18));
+    rg.addColorStop(1, rgb(b, 0));
+    ctx.fillStyle = rg;
+    ctx.fillRect(0, 0, w, h);
+
+    const step = Math.max(6, w / 160);
+    for (const r of RIBBONS) {
+      ctx.beginPath();
+      for (let x = 0; x <= w + step; x += step) ctx.lineTo(x, y(x, r, t, -r.width / 2));
+      for (let x = w + step; x >= 0; x -= step) ctx.lineTo(x, y(x, r, t * 1.05, r.width / 2) );
+      ctx.closePath();
+      const fg = ctx.createLinearGradient(0, h * 0.4, 0, h * 0.75);
+      fg.addColorStop(0, `rgba(255,255,255,${r.alpha * 1.4})`);
+      fg.addColorStop(1, `rgba(255,255,255,${r.alpha * 0.3})`);
+      ctx.fillStyle = fg;
+      ctx.fill();
+
+      ctx.beginPath();
+      for (let x = 0; x <= w + step; x += step) ctx.lineTo(x, y(x, r, t, -r.width / 2));
+      ctx.strokeStyle = `rgba(255,255,255,${Math.min(0.5, r.alpha * 2.2)})`;
+      ctx.lineWidth = 1;
+      ctx.stroke();
+    }
+  }
+
+  function frame(now) {
+    draw((now - t0) / 1000);
+    raf = requestAnimationFrame(frame);
+  }
+
+  function run() {
+    cancelAnimationFrame(raf);
+    if (reduced) draw(6); else raf = requestAnimationFrame(frame);
+  }
+
+  window.addEventListener('resize', resize);
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden) cancelAnimationFrame(raf); else run();
+  });
+  resize();
+  run();
+
+  return {
+    setColors(na, nb) { a = hexToRgb(na); b = hexToRgb(nb); if (reduced) draw(6); },
+    setReduced(v) { reduced = !!v; run(); },
+  };
+}

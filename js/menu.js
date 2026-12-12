@@ -3,6 +3,7 @@ import { ICONS, itemIcon } from './icons.js';
 import { esc } from './panels.js';
 
 export function renderMenu(catsEl, categories) {
+  catsEl.style.setProperty('--cat-count', categories.length);   // phones size the row from this
   catsEl.innerHTML = categories.map((c, ci) => `
     <div class="cat" data-cat="${ci}" style="--i:${ci}">
       <button class="cat-btn" type="button" role="menuitem" tabindex="-1" data-cat="${ci}" aria-haspopup="menu" aria-label="${esc(c.label)}">
@@ -23,18 +24,32 @@ export function renderMenu(catsEl, categories) {
 }
 
 // Vertical geometry (px) relative to the category row.
-function geometry() {
-  const small = matchMedia('(max-width: 700px)').matches;
-  return small
-    ? { below: 96, step: 58, focusExtra: 26, above: 34 }
-    : { below: 112, step: 66, focusExtra: 28, above: 40 };
+export const GEOMETRY = {
+  compact: { below: 88, step: 56, focusExtra: 22 },          // phones
+  wide: { below: 112, step: 66, focusExtra: 28, above: 40 },  // everything else
+};
+export const COMPACT_QUERY = '(max-width: 700px)';   // keep in step with the phone block in css/xmb.css
+
+// Where item `i` sits (px below the category row) when item `focus` is selected.
+// Phones: a plain list under the row, so every item can be tapped.
+// Wider screens: the console layout, where earlier items move up above the row.
+export function itemY(i, focus, g, compact) {
+  if (compact) return g.below + i * g.step + (i > focus ? g.focusExtra : 0);
+  const d = i - focus;
+  if (d === 0) return g.below;
+  if (d > 0) return g.below + g.focusExtra + d * g.step;
+  return -g.above + d * g.step;
 }
 
 export function layoutMenu(catsEl, state) {
-  const catW = parseFloat(getComputedStyle(catsEl.closest('.xmb') || document.documentElement)
-    .getPropertyValue('--cat-w')) || 150;
-  catsEl.style.transform = `translateX(${-state.cat * catW}px)`;
-  const g = geometry();
+  const compact = matchMedia(COMPACT_QUERY).matches;
+  const g = compact ? GEOMETRY.compact : GEOMETRY.wide;
+  if (compact) {
+    catsEl.style.transform = 'none';   // phones: every section icon is on screen, nothing slides
+  } else {
+    const catW = parseFloat(getComputedStyle(catsEl).getPropertyValue('--cat-w')) || 150;
+    catsEl.style.transform = `translateX(${-state.cat * catW}px)`;
+  }
 
   catsEl.querySelectorAll('.cat').forEach((catEl, ci) => {
     const focusCat = ci === state.cat;
@@ -43,16 +58,11 @@ export function layoutMenu(catsEl, state) {
     btn.setAttribute('aria-expanded', String(focusCat));
 
     catEl.querySelectorAll('.item').forEach((itemEl, ii) => {
-      const d = ii - (focusCat ? state.item : 0);
-      let y;
-      if (d === 0) y = g.below;
-      else if (d > 0) y = g.below + g.focusExtra + d * g.step;
-      else y = -g.above + (d + 1) * g.step - g.step;
-      itemEl.style.transform = `translateY(${y}px)`;
-      const isFocus = focusCat && d === 0;
+      const focus = focusCat ? state.item : 0;
+      itemEl.style.transform = `translateY(${itemY(ii, focus, g, compact)}px)`;
+      const isFocus = focusCat && ii === state.item;
       itemEl.classList.toggle('is-focus', isFocus);
-      itemEl.classList.toggle('is-above', focusCat && d < 0);
-      itemEl.classList.toggle('is-far-above', focusCat && d < -1);
+      itemEl.classList.toggle('is-above', !compact && focusCat && ii < state.item);
       itemEl.tabIndex = isFocus ? 0 : -1;
       itemEl.setAttribute('aria-hidden', String(!focusCat));
     });

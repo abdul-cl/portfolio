@@ -17,7 +17,8 @@
   --t: 280ms;
 }
 
-* { box-sizing: border-box; }
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+button, a { touch-action: manipulation; }
 html, body { height: 100%; margin: 0; }
 body {
   font-family: var(--font);
@@ -216,16 +217,27 @@ kbd {
 
 /* ── Small screens ─────────────────────────────────── */
 @media (max-width: 700px) {
-  :root { --cat-w: 92px; --anchor-x: 8px; --row-y: 24vh; }
-  /* only one earlier item peeks above the row, so nothing runs into the name badge */
-  .cat.is-focus .item.is-far-above { opacity: 0; pointer-events: none; }
-  .cat-icon { width: 46px; height: 46px; }
-  .items { width: calc(100vw - 24px); }
-  .item { gap: 14px; }
-  .item-icon { margin-left: 24px; width: 40px; height: 40px; }   /* centred under the category icon */
+  :root { --row-y: 19vh; }
+  /* every section icon sits in one row across the screen, so you can tap straight to any of them */
+  .cats { left: 8px; right: 8px; transform: none !important; }
+  .cat { width: calc((100vw - 16px) / var(--cat-count, 6)); }
+  .cat-btn { width: 100%; padding: 6px 0; }
+  .cat-icon { width: 38px; height: 38px; opacity: .6; }
+  .cat.is-focus .cat-icon { transform: scale(1.2); }
+  .cat-label { font-size: 13px; }
+  /* the selected section's items: a plain list from the left edge, every one tappable */
+  .items { left: calc(4px - var(--i) * (100vw - 16px) / var(--cat-count, 6)); width: calc(100vw - 24px); }
+  .item { gap: 14px; min-height: 48px; }
+  .cat.is-focus .item { opacity: .78; }
+  .cat.is-focus .item.is-focus { opacity: 1; }
+  .item-icon { margin-left: 4px; width: 38px; height: 38px; }
   .item-label { font-size: 17px; }
   .item.is-focus .item-label { font-size: 20px; }
-  .item-sub { font-size: 13px; white-space: normal; max-width: calc(100vw - 110px); }
+  .item-sub { font-size: 13px; max-width: calc(100vw - 100px); }
+  /* panels cover the whole screen: no dimmed layer behind them, and a solid background
+     instead of a live blur (phone browsers can flash a dark box while animating those) */
+  .scrim { display: none; }
+  .panel { background: rgba(7, 12, 28, .97); -webkit-backdrop-filter: none; backdrop-filter: none; }
   .hud { padding-top: max(16px, env(safe-area-inset-top)); }
   .panel-body { padding: 72px 22px calc(40px + env(safe-area-inset-bottom)); }
   .panel-close { top: max(14px, env(safe-area-inset-top)); right: 14px; }
@@ -306,7 +318,7 @@ html.intro-skip .cat { animation: none; }
 /* ── Retro filter: soft, slightly blurry old-console picture ── */
 html.retro #wave { filter: saturate(.92) contrast(.96); }
 /* text and icons: a touch of blur plus a soft bloom */
-html.retro .xmb, html.retro .hud, html.retro .corner, html.retro .controls, html.retro .boot-logo { filter: blur(.45px); }
+html.retro .xmb, html.retro .hud, html.retro .corner, html.retro .controls { filter: blur(.45px); }
 html.retro .boot.name-on .boot-logo { filter: blur(.45px); }
 html.retro .item-label, html.retro .cat-label, html.retro .badge-text, html.retro .clock {
   text-shadow: 0 0 6px rgba(255,255,255,.35), 0 1px 3px rgba(0,0,0,.35);
@@ -325,3 +337,15 @@ html.retro body::after {
 
 /* About panel photo */
 .about-photo { display: block; width: 120px; height: 120px; border-radius: 50%; object-fit: cover; margin: 0 0 20px; border: 2px solid rgba(255,255,255,.7); box-shadow: 0 6px 20px rgba(0,0,0,.35); }
+
+/* ── Touch feedback ────────────────────────────────── */
+@media (hover: none) {
+  .cat-btn:active .cat-icon { opacity: 1; }
+  .item:active .item-label { text-shadow: var(--glow); }
+}
+.panel { will-change: transform; }
+
+/* phones: the retro look comes from the glow, scanlines and grain; no blur filters on big layers */
+@media (max-width: 700px) {
+  html.retro .xmb, html.retro .hud, html.retro .corner, html.retro .controls, html.retro .panel-body { filter: none; }
+}

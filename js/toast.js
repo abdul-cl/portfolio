@@ -20,7 +20,7 @@ export function hideToast() {
 const HINT_KEY = 'xmb.hintSeen';
 export const CONTROLS_HINT =
   'Use <kbd>←</kbd><kbd>→</kbd><kbd>↑</kbd><kbd>↓</kbd> to move, <kbd>Enter</kbd> to open, or just click.';
-export const TOUCH_HINT = 'Swipe to move around, tap to open.';
+export const TOUCH_HINT = 'Tap an icon to switch sections, then tap an item to open it.';
 
 export function controlsHint() {
   return matchMedia('(hover: none)').matches ? TOUCH_HINT : CONTROLS_HINT;

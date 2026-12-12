@@ -17,3 +17,11 @@ test('quick view project with no problem/built/role has no empty <dl>', () => {
   const c = { owner: { name: 'A', role: 'B' }, categories: [{ id: 'projects', items: [{ id: 'x', label: 'X', type: 'project' }] }] };
   assert.ok(!quickPage(c).includes('<dl></dl>'));
 });
+
+test('about panel and quick view show the photo when one is set, and nothing when not', () => {
+  const withPhoto = { name: 'A', role: 'B', photo: 'assets/me.jpg' };
+  assert.ok(aboutHTML({}, withPhoto).includes('src="assets/me.jpg"'));
+  assert.ok(!aboutHTML({}, { name: 'A', role: 'B', photo: '' }).includes('<img'));
+  const c = { owner: withPhoto, categories: [] };
+  assert.ok(quickPage(c).includes('src="assets/me.jpg"'));
+});

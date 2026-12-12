@@ -60,6 +60,7 @@ export function quickPage(c) {
   <main>
     <p class="back"><a href="index.html">Back to the menu</a></p>
     <header>
+      ${has(o.photo) ? `<img class="photo" src="${esc(o.photo)}" alt="Photo of ${esc(o.name)}" width="112" height="112">` : ''}
       <h1>${esc(o.name)}</h1>
       <p class="role">${esc(o.role)}</p>
       ${has(o.tagline) ? `<p>${esc(o.tagline)}</p>` : ''}

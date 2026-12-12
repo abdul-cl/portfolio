@@ -41,6 +41,7 @@ export function aboutHTML(item, owner) {
   ].join('');
   const actions = btns ? `<div class="actions">${btns}</div>` : '';
   return `
+    ${has(owner.photo) ? `<img class="about-photo" src="${esc(owner.photo)}" alt="Photo of ${esc(owner.name)}" width="120" height="120">` : ''}
     <h1 id="panel-title">${esc(owner.name)}</h1>
     <p class="lede">${esc(owner.role)}${has(owner.tagline) ? `. ${esc(owner.tagline)}` : ''}</p>
     ${(item.paragraphs || []).map((t) => `<p>${esc(t)}</p>`).join('')}

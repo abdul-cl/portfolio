@@ -30,3 +30,4 @@ ul { padding-left: 20px; margin: 0; }
 .trophies li { margin-bottom: 12px; }
 @media (max-width: 560px) { dl { grid-template-columns: 1fr; } dt { margin-top: 6px; } h1 { font-size: 32px; } }
 @media print { .back, .links a[href^="index.html"] { display: none; } body { background: #fff; } }
+.photo { display: block; width: 112px; height: 112px; border-radius: 50%; object-fit: cover; margin: 0 0 18px; }

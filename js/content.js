@@ -20,7 +20,7 @@ export const content = {
     email: 'abdulmugha7@gmail.com',
     github: 'https://github.com/abdul-cl',
     resume: 'assets/resume.pdf',
-    photo: '',                                                // ✏️ e.g. 'assets/me.jpg'
+    photo: 'assets/me.jpg',
     education: {
       school: 'Western University',
       degree: 'BSc Computer Science, Minor in Software Engineering',

@@ -4,18 +4,18 @@ import { createState, move, DEFAULT_CAT } from '../js/state.js';
 import { content } from '../js/content.js';
 
 const cats = content.categories;
-const gamesIdx = cats.findIndex(c => c.id === 'games');
+const projectsIdx = cats.findIndex(c => c.id === 'projects');
 
 test('default focus is Games, first item, closed', () => {
-  assert.equal(DEFAULT_CAT, 'games');
-  assert.deepEqual(createState(cats), { cat: gamesIdx, item: 0, open: false });
+  assert.equal(DEFAULT_CAT, 'projects');
+  assert.deepEqual(createState(cats), { cat: projectsIdx, item: 0, open: false });
 });
 
 test('up/down clamp at the edges of the item list', () => {
   let s = createState(cats);
   s = move(s, cats, 'up');
   assert.equal(s.item, 0);
-  const last = cats[gamesIdx].items.length - 1;
+  const last = cats[projectsIdx].items.length - 1;
   for (let i = 0; i < 20; i++) s = move(s, cats, 'down');
   assert.equal(s.item, last);
 });
@@ -36,7 +36,7 @@ test('changing category resets item to 0', () => {
 });
 
 test('move does nothing while a panel is open', () => {
-  const s = { cat: gamesIdx, item: 0, open: true };
+  const s = { cat: projectsIdx, item: 0, open: true };
   assert.deepEqual(move(s, cats, 'right'), s);
 });
 

@@ -56,7 +56,7 @@
     <dl><dt>Problem</dt><dd>F1 outcomes swing on qualifying pace, strategy and chaos, and most predictions are gut feel. I wanted odds that update with real data after every practice, qualifying and race session.</dd><dt>Built</dt><dd>A transformer model trained on 350+ historical races that simulates each upcoming race 20,000 times to turn raw predictions into win probabilities. A FastAPI service serves the results to a React and TypeScript site, and GitHub Actions refreshes the odds automatically after each session.</dd><dt>Role</dt><dd>Solo project: data pipeline, model, API and frontend.</dd></dl>
     <h4>Decisions</h4><ul><li>Monte Carlo simulation on top of the model, so the site shows a full probability for every driver rather than a single pick.</li><li>Scheduled GitHub Actions jobs to refresh predictions instead of running an always-on server, which keeps hosting free.</li></ul>
     <h4>Results</h4><ul><li>Predicts race winners with 58% accuracy overall, and 68% in the 2026 season.</li><li>Simulates every race 20,000 times.</li></ul>
-    <p class="links"><a href="https://gridcastf1.vercel.app" target="_blank" rel="noopener">Live demo</a><a href="index.html#games/gridcast">Open in menu</a></p>
+    <p class="links"><a href="https://gridcastf1.vercel.app" target="_blank" rel="noopener">Live demo</a><a href="index.html#projects/gridcast">Open in menu</a></p>
   </article>
   <article class="project" id="carescout">
     <h3>CareScout</h3>
@@ -65,7 +65,7 @@
     <dl><dt>Problem</dt><dd>More than 2.5 million Ontarians don&#39;t have a family doctor. Finding one means checking clinic after clinic by hand to see who is still taking patients.</dd><dt>Built</dt><dd>A FastAPI backend that sends out several AI browser agents at once, powered by Gemini and TinyFish, to search clinic listings in parallel and report doctors accepting new patients. A React frontend shows the results as they come in.</dd><dt>Role</dt><dd>Hack Western team project.</dd></dl>
     <h4>Decisions</h4><ul><li>Agents run in parallel instead of one after another, which is where the 5× speed-up comes from.</li></ul>
     <h4>Results</h4><ul><li>Finds family doctors 5× faster than searching by hand.</li><li>Top 5 in a sponsor track at Hack Western.</li></ul>
-    <p class="links"><a href="https://carescout.yushdul.workers.dev" target="_blank" rel="noopener">Live demo</a><a href="index.html#games/carescout">Open in menu</a></p>
+    <p class="links"><a href="https://carescout.yushdul.workers.dev" target="_blank" rel="noopener">Live demo</a><a href="index.html#projects/carescout">Open in menu</a></p>
   </article>
     </section>
 

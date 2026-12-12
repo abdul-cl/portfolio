@@ -14,6 +14,6 @@ test('project panel with only a label renders no empty sections', () => {
 });
 
 test('quick view project with no problem/built/role has no empty <dl>', () => {
-  const c = { owner: { name: 'A', role: 'B' }, categories: [{ id: 'games', items: [{ id: 'x', label: 'X', type: 'project' }] }] };
+  const c = { owner: { name: 'A', role: 'B' }, categories: [{ id: 'projects', items: [{ id: 'x', label: 'X', type: 'project' }] }] };
   assert.ok(!quickPage(c).includes('<dl></dl>'));
 });

@@ -66,11 +66,11 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 }
 .cat { position: relative; width: var(--cat-w); flex: none; }
 .cat-btn {
-  display: flex; flex-direction: column; align-items: flex-start; gap: 8px;
+  display: flex; flex-direction: column; align-items: center; gap: 8px;
   width: 88px;
 }
 .cat-icon {
-  width: 56px; height: 56px; margin-left: 16px;
+  width: 56px; height: 56px;
   opacity: .5;
   filter: drop-shadow(0 2px 3px rgba(0,0,0,.35));
   transition: transform var(--t) var(--ease), opacity var(--t), filter var(--t);
@@ -81,7 +81,7 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
   font-size: 15px; font-weight: 500; white-space: nowrap;
   opacity: 0; transform: translateY(-4px);
   transition: opacity var(--t), transform var(--t) var(--ease);
-  margin-left: 8px;
+  text-align: center;
 }
 .cat.is-focus .cat-icon { opacity: 1; transform: scale(1.32); filter: drop-shadow(0 2px 3px rgba(0,0,0,.35)) drop-shadow(0 0 10px rgba(255,255,255,.5)); }
 .cat.is-focus .cat-label { opacity: 1; transform: none; }
@@ -216,8 +216,10 @@ kbd {
 
 /* ── Small screens ─────────────────────────────────── */
 @media (max-width: 700px) {
-  :root { --cat-w: 96px; --anchor-x: calc(50vw - 44px); --row-y: 21vh; }
-  .cat-icon { width: 46px; height: 46px; margin-left: 21px; }
+  :root { --cat-w: 96px; --anchor-x: calc(50vw - 44px); --row-y: 25vh; }
+  /* only one earlier item peeks above the row, so nothing runs into the name badge */
+  .cat.is-focus .item.is-far-above { opacity: 0; pointer-events: none; }
+  .cat-icon { width: 46px; height: 46px; }
   .items { left: calc(-1 * (50vw - 44px) + 12px); width: calc(100vw - 24px); }
   .item-icon { margin-left: 4px; width: 40px; height: 40px; }
   .badge-text span { display: none; }

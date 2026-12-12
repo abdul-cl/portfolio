@@ -52,6 +52,7 @@ export function layoutMenu(catsEl, state) {
       const isFocus = focusCat && d === 0;
       itemEl.classList.toggle('is-focus', isFocus);
       itemEl.classList.toggle('is-above', focusCat && d < 0);
+      itemEl.classList.toggle('is-far-above', focusCat && d < -1);
       itemEl.tabIndex = isFocus ? 0 : -1;
       itemEl.setAttribute('aria-hidden', String(!focusCat));
     });

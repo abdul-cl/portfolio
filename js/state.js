@@ -1,5 +1,5 @@
 // Pure menu state. No DOM.
-export const DEFAULT_CAT = 'games';
+export const DEFAULT_CAT = 'projects';
 
 const clamp = (n, lo, hi) => Math.max(lo, Math.min(hi, n));
 

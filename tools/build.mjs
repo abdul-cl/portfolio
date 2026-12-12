@@ -9,7 +9,7 @@ import { esc } from '../js/panels.js';
 const has = (v) => Array.isArray(v) ? v.length > 0 : !!(v && String(v).trim());
 const ext = (href) => /^https?:/i.test(href) ? ' target="_blank" rel="noopener"' : '';
 
-export const projects = (c) => c.categories.find((x) => x.id === 'games')?.items.filter((i) => i.type === 'project') ?? [];
+export const projects = (c) => c.categories.find((x) => x.id === 'projects')?.items.filter((i) => i.type === 'project') ?? [];
 const trophies = (c) => c.categories.find((x) => x.id === 'trophies')?.items ?? [];
 const about = (c) => c.categories.flatMap((x) => x.items).find((i) => i.type === 'about');
 const jobs = (c) => c.categories.flatMap((x) => x.items).filter((i) => i.type === 'job');
@@ -22,7 +22,7 @@ function projectBlock(p) {
   const btns = [
     has(p.demo) ? `<a href="${esc(p.demo)}"${ext(p.demo)}>Live demo</a>` : '',
     has(p.source) ? `<a href="${esc(p.source)}"${ext(p.source)}>Source</a>` : '',
-    `<a href="index.html#games/${esc(p.id)}">Open in menu</a>`,
+    `<a href="index.html#projects/${esc(p.id)}">Open in menu</a>`,
   ].filter(Boolean).join('');
   return `
   <article class="project" id="${esc(p.id)}">
@@ -99,7 +99,7 @@ export function quickPage(c) {
 
 export function sharePage(c, p) {
   const o = c.owner;
-  const target = `../index.html#games/${p.id}`;
+  const target = `../index.html#projects/${p.id}`;
   const url = `${(c.siteUrl || '').replace(/\/$/, '')}/p/${p.id}.html`;
   const desc = p.pitch || `${p.label}, a project by ${o.name}.`;
   return `<!DOCTYPE html>

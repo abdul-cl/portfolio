@@ -24,7 +24,7 @@ test('share page has its own preview tags and redirects into the menu', () => {
   for (const p of projects(content)) {
     const html = sharePage(content, p);
     assert.ok(html.includes(`<meta property="og:title" content="${p.label}`), p.id);
-    assert.ok(html.includes(`url=../index.html#games/${p.id}`), p.id);
-    assert.ok(html.includes(`href="../index.html#games/${p.id}"`), 'fallback link');
+    assert.ok(html.includes(`url=../index.html#projects/${p.id}`), p.id);
+    assert.ok(html.includes(`href="../index.html#projects/${p.id}"`), 'fallback link');
   }
 });

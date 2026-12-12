@@ -1,6 +1,9 @@
 // Hash <-> state. No DOM.
 import { defaultState } from './state.js';
 
+// Old category ids that still work in links (the Projects category used to be 'games').
+const ALIASES = { games: 'projects' };
+
 function safeDecode(s) {
   try { return decodeURIComponent(s); } catch { return ''; }
 }
@@ -9,7 +12,8 @@ export function parseHash(hash, categories) {
   const fallback = defaultState(categories);
   const raw = safeDecode(String(hash || '').replace(/^#\/?/, ''));
   if (!raw) return fallback;
-  const [catId, itemId] = raw.split('/');
+  const [rawCat, itemId] = raw.split('/');
+  const catId = ALIASES[rawCat] || rawCat;
   const cat = categories.findIndex(c => c.id === catId);
   if (cat < 0) return fallback;
   if (!itemId) return { cat, item: 0, open: false };

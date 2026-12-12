@@ -107,7 +107,7 @@ export const content = {
       ],
     },
     {
-      id: 'games', label: 'Games', icon: 'games',
+      id: 'projects', label: 'Projects', icon: 'games',
       items: [
         {
           id: 'gridcast', label: 'GridCast', sub: 'F1 race predictions with live odds', kind: 'panel', type: 'project',

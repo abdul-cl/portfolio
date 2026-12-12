@@ -6,6 +6,7 @@ import { panelHTML, themeHTML } from './panels.js';
 import { startWave } from './wave.js';
 import { showToast, maybeShowFirstVisitHint, controlsHint } from './toast.js';
 import { ICONS } from './icons.js';
+import { playIntro } from './intro.js';
 
 const cats = content.categories;
 const { owner } = content;
@@ -286,4 +287,7 @@ if (state.open) {
 } else {
   render();
 }
-maybeShowFirstVisitHint();
+playIntro(owner).then(() => {
+  focusedItemEl(catsEl, state)?.focus({ preventScroll: true });
+  maybeShowFirstVisitHint();
+});

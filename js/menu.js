@@ -4,7 +4,7 @@ import { esc } from './panels.js';
 
 export function renderMenu(catsEl, categories) {
   catsEl.innerHTML = categories.map((c, ci) => `
-    <div class="cat" data-cat="${ci}">
+    <div class="cat" data-cat="${ci}" style="--i:${ci}">
       <button class="cat-btn" type="button" role="menuitem" tabindex="-1" data-cat="${ci}" aria-haspopup="menu" aria-label="${esc(c.label)}">
         <span class="cat-icon">${ICONS[c.icon] || ICONS.panel}</span>
         <span class="cat-label">${esc(c.label)}</span>

@@ -231,3 +231,57 @@ kbd {
 html.reduce-motion { --t: 0ms; }
 html.reduce-motion .panel, html.reduce-motion .toast { transition-duration: 0ms; }
 html.booting * { transition: none !important; }
+
+/* ── Boot intro ────────────────────────────────────── */
+.boot, .boot-sweep { display: none; }
+html.intro .boot {
+  display: grid; place-items: center;
+  position: fixed; inset: 0; z-index: 20;
+  background: #000;
+  transition: opacity 900ms ease;
+}
+html.intro .boot-sweep { display: block; }
+.boot-card {
+  display: flex; flex-direction: column; align-items: center; gap: 12px;
+  text-align: center;
+  opacity: 0; letter-spacing: .01em; filter: blur(2px);
+  transition: opacity 700ms ease, letter-spacing 2200ms cubic-bezier(.2,.7,.2,1), filter 700ms ease;
+}
+.boot.card-on .boot-card { opacity: 1; letter-spacing: .09em; filter: none; }
+.boot.card-off .boot-card { opacity: 0; transition-duration: 500ms, 2200ms, 500ms; }
+.boot-name { font-weight: 300; font-size: clamp(22px, 3.2vw, 34px); color: #fff; text-shadow: 0 0 24px rgba(255,255,255,.35); }
+.boot-sub { font-weight: 300; font-size: 14px; letter-spacing: .18em; color: rgba(255,255,255,.5); }
+.boot-skip {
+  position: absolute; bottom: max(26px, env(safe-area-inset-bottom)); margin: 0;
+  font-size: 12px; color: rgba(255,255,255,.3);
+}
+
+/* the UI waits behind the black screen */
+html.intro .hud, html.intro .xmb, html.intro .corner, html.intro .controls { opacity: 0; }
+
+/* reveal: black lifts, light sweeps across the waves, menu slides in */
+html.intro-reveal .boot { opacity: 0; pointer-events: none; }
+html.intro-reveal .hud, html.intro-reveal .corner, html.intro-reveal .controls {
+  opacity: 1; transition: opacity 700ms ease 700ms;
+}
+html.intro-reveal .xmb { opacity: 1; }
+html.intro-reveal .cat { animation: cat-in 700ms cubic-bezier(.2,.8,.2,1) both; animation-delay: calc(350ms + var(--i, 0) * 70ms); }
+@keyframes cat-in { from { opacity: 0; transform: translateX(60px); } to { opacity: 1; transform: none; } }
+
+.boot-sweep {
+  position: fixed; top: 38%; left: 0; z-index: 1; width: 45vw; height: 40vh;
+  background: radial-gradient(ellipse at center, rgba(255,255,255,.55), rgba(255,255,255,0) 65%);
+  mix-blend-mode: screen; opacity: 0; pointer-events: none;
+  transform: translateX(-50vw);
+}
+html.intro-reveal .boot-sweep { animation: sweep 1400ms cubic-bezier(.4,0,.2,1) forwards; }
+@keyframes sweep {
+  0% { opacity: 0; transform: translateX(-50vw); }
+  25% { opacity: 1; }
+  100% { opacity: 0; transform: translateX(110vw); }
+}
+
+/* skipping: everything snaps in quickly */
+html.intro-skip .boot { transition-duration: 220ms; }
+html.intro-skip .hud, html.intro-skip .corner, html.intro-skip .controls { transition: opacity 220ms ease; }
+html.intro-skip .cat, html.intro-skip .boot-sweep { animation: none; }

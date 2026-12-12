@@ -216,12 +216,19 @@ kbd {
 
 /* ── Small screens ─────────────────────────────────── */
 @media (max-width: 700px) {
-  :root { --cat-w: 96px; --anchor-x: calc(50vw - 44px); --row-y: 25vh; }
+  :root { --cat-w: 92px; --anchor-x: 8px; --row-y: 24vh; }
   /* only one earlier item peeks above the row, so nothing runs into the name badge */
   .cat.is-focus .item.is-far-above { opacity: 0; pointer-events: none; }
   .cat-icon { width: 46px; height: 46px; }
-  .items { left: calc(-1 * (50vw - 44px) + 12px); width: calc(100vw - 24px); }
-  .item-icon { margin-left: 4px; width: 40px; height: 40px; }
+  .items { width: calc(100vw - 24px); }
+  .item { gap: 14px; }
+  .item-icon { margin-left: 24px; width: 40px; height: 40px; }   /* centred under the category icon */
+  .item-label { font-size: 17px; }
+  .item.is-focus .item-label { font-size: 20px; }
+  .item-sub { font-size: 13px; white-space: normal; max-width: calc(100vw - 110px); }
+  .hud { padding-top: max(16px, env(safe-area-inset-top)); }
+  .panel-body { padding: 72px 22px calc(40px + env(safe-area-inset-bottom)); }
+  .panel-close { top: max(14px, env(safe-area-inset-top)); right: 14px; }
   .badge-text span { display: none; }
   .panel { width: 100vw; border-left: 0; }
   .corner { left: 50%; transform: translateX(-50%); white-space: nowrap; }
@@ -260,7 +267,7 @@ html.intro .boot {
   color: #fff; white-space: nowrap;
 }
 /* drawn lettering: thin, wide, rounded (js/logotype.js) */
-.boot-name.is-drawn { display: block; line-height: 0; color: #f4f4f8; filter: drop-shadow(0 0 10px rgba(255,255,255,.25)); }
+.boot-name.is-drawn { display: flex; align-items: center; gap: clamp(13px, 2.2vw, 31px); line-height: 0; color: #f4f4f8; filter: drop-shadow(0 0 10px rgba(255,255,255,.25)); }
 .boot-name.is-drawn svg { height: clamp(18px, 3.1vw, 44px); width: auto; max-width: 80vw; }
 /* subtitle under the lettering, in a plain sans, like the console's small product name */
 .boot-sub {
@@ -273,10 +280,12 @@ html.intro .boot {
   text-align: center; font-size: 12px; color: rgba(255,255,255,.3);
 }
 @media (max-width: 700px) {
-  .boot-logo { right: 50%; transform: translateX(50%); align-items: center; }
-  .boot.name-on .boot-logo { transform: translateX(50%); }
-  .boot-name.is-drawn svg { height: auto; width: 78vw; }
-  .boot-sub { margin-right: 0; }
+  /* phones: words stacked and centred, sitting just above the wave */
+  .boot-logo { top: auto; bottom: 46%; right: 50%; transform: translate(50%, 10px); align-items: center; gap: 14px; }
+  .boot.name-on .boot-logo { transform: translate(50%, 0); }
+  .boot-name.is-drawn { flex-direction: column; gap: 14px; }
+  .boot-name.is-drawn svg { height: min(8.5vw, 40px); max-width: 84vw; }
+  .boot-sub { margin-right: 0; font-size: 13px; letter-spacing: .04em; }
 }
 
 /* the UI waits until the boot finishes */

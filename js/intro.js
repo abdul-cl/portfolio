@@ -29,8 +29,9 @@ export function playIntro({ wave, owner }) {
   const boot = document.getElementById('boot');
   const nameEl = document.getElementById('boot-name');
   const bootName = owner.name;
-  const logo = logotypeSVG(bootName);
-  if (logo) { nameEl.innerHTML = logo; nameEl.classList.add('is-drawn'); }
+  // one drawing per word: a row on wide screens, stacked on phones
+  const words = bootName.split(/\s+/).filter(Boolean).map((w) => logotypeSVG(w));
+  if (words.every(Boolean)) { nameEl.innerHTML = words.join(''); nameEl.classList.add('is-drawn'); }
   else nameEl.textContent = bootName;          // a letter without a glyph: plain text fallback
   document.getElementById('boot-sub').textContent = owner.role.split('·')[0].trim();
   if (matchMedia('(hover: none)').matches) document.getElementById('boot-skip').textContent = 'Tap to skip';

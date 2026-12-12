@@ -29,7 +29,7 @@ export function startWave(canvas, opts) {
 
   function resize() {
     // retro: draw at ~half resolution and let the browser scale it up, like a console on a TV
-    dpr = retro ? 0.55 : Math.min(window.devicePixelRatio || 1, 2);
+    dpr = retro ? (canvas.clientWidth < 700 ? 1 : 0.55) : Math.min(window.devicePixelRatio || 1, 2);
     w = canvas.clientWidth; h = canvas.clientHeight;
     canvas.width = Math.round(w * dpr); canvas.height = Math.round(h * dpr);
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);

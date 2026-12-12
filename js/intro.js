@@ -4,6 +4,8 @@
 // Skippable with any key, click or tap.
 // Whether it plays is decided by the inline script in index.html (html.intro).
 
+import { logotypeSVG } from './logotype.js';
+
 const root = document.documentElement;
 const wait = (ms) => new Promise((r) => setTimeout(r, ms));
 const ease = (t) => 1 - Math.pow(1 - t, 3);
@@ -25,7 +27,11 @@ export function playIntro({ wave, owner }) {
   if (!root.classList.contains('intro')) return Promise.resolve();
 
   const boot = document.getElementById('boot');
-  document.getElementById('boot-name').textContent = owner.name;
+  const nameEl = document.getElementById('boot-name');
+  const bootName = owner.name;
+  const logo = logotypeSVG(bootName);
+  if (logo) { nameEl.innerHTML = logo; nameEl.classList.add('is-drawn'); }
+  else nameEl.textContent = bootName;          // a letter without a glyph: plain text fallback
   document.getElementById('boot-sub').textContent = owner.role.split('·')[0].trim();
   if (matchMedia('(hover: none)').matches) document.getElementById('boot-skip').textContent = 'Tap to skip';
 

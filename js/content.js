@@ -13,7 +13,7 @@ export const content = {
   siteUrl: 'https://your-site.example',
 
   owner: {
-    name: 'Abdul Hadi Mughal',
+    name: 'Abdul Mughal',
     role: 'Software Engineer · CS at Western University',
     tagline: 'I build full-stack apps and the test automation that keeps them honest.', // ✏️
     location: 'London, ON · Toronto, ON',
@@ -33,6 +33,7 @@ export const content = {
       id: 'settings', label: 'Settings', icon: 'settings',
       items: [
         { id: 'theme',  label: 'Theme Colour',   sub: 'Change the background colour', kind: 'setting', action: 'theme' },
+        { id: 'retro',  label: 'Retro Filter',   sub: 'Soft, old-TV picture',        kind: 'setting', action: 'retro' },
         { id: 'motion', label: 'Reduce Motion',  sub: 'Calm the waves',               kind: 'setting', action: 'motion' },
         { id: 'hint',   label: 'Controls Help',  sub: 'Show the controls hint again', kind: 'setting', action: 'hint' },
       ],

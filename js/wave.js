@@ -21,13 +21,15 @@ export function startWave(canvas, opts) {
   const ctx = canvas.getContext('2d');
   let a = hexToRgb(opts.a), b = hexToRgb(opts.b);
   let reduced = !!opts.reduced;
+  let retro = !!opts.retro;
   // Boot intro controls: bg 0 = black background, 1 = theme colour; ribbons = wave opacity.
   let bgMix = opts.bg ?? 1, ribbons = opts.ribbons ?? 1;
   const dim = (c, k) => mix(c, [0, 0, 0], 1 - (1 - k) * bgMix);
   let w = 0, h = 0, dpr = 1, raf = 0, t0 = performance.now();
 
   function resize() {
-    dpr = Math.min(window.devicePixelRatio || 1, 2);
+    // retro: draw at ~half resolution and let the browser scale it up, like a console on a TV
+    dpr = retro ? 0.55 : Math.min(window.devicePixelRatio || 1, 2);
     w = canvas.clientWidth; h = canvas.clientHeight;
     canvas.width = Math.round(w * dpr); canvas.height = Math.round(h * dpr);
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
@@ -98,6 +100,7 @@ export function startWave(canvas, opts) {
   return {
     setColors(na, nb) { a = hexToRgb(na); b = hexToRgb(nb); if (reduced) draw(6); },
     setReduced(v) { reduced = !!v; run(); },
+    setRetro(v) { retro = !!v; resize(); },
     setBoot({ bg = bgMix, ribbons: rb = ribbons } = {}) { bgMix = bg; ribbons = rb; if (reduced) draw(6); },
   };
 }

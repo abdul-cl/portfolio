@@ -71,8 +71,9 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 }
 .cat-icon {
   width: 56px; height: 56px; margin-left: 16px;
-  color: var(--ink-faint);
-  transition: transform var(--t) var(--ease), color var(--t), filter var(--t);
+  opacity: .5;
+  filter: drop-shadow(0 2px 3px rgba(0,0,0,.35));
+  transition: transform var(--t) var(--ease), opacity var(--t), filter var(--t);
   transform-origin: center;
 }
 .cat-icon svg { width: 100%; height: 100%; }
@@ -82,10 +83,10 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
   transition: opacity var(--t), transform var(--t) var(--ease);
   margin-left: 8px;
 }
-.cat.is-focus .cat-icon { color: var(--ink); transform: scale(1.32); filter: drop-shadow(0 0 10px rgba(255,255,255,.65)); }
+.cat.is-focus .cat-icon { opacity: 1; transform: scale(1.32); filter: drop-shadow(0 2px 3px rgba(0,0,0,.35)) drop-shadow(0 0 10px rgba(255,255,255,.5)); }
 .cat.is-focus .cat-label { opacity: 1; transform: none; }
-.cat-btn:hover .cat-icon { color: var(--ink-dim); }
-.cat.is-focus .cat-btn:hover .cat-icon { color: var(--ink); }
+.cat-btn:hover .cat-icon { opacity: .8; }
+.cat.is-focus .cat-btn:hover .cat-icon { opacity: 1; }
 
 .items { position: absolute; left: 0; top: 0; width: min(64vw, 560px); pointer-events: none; }
 .cat.is-focus .items { pointer-events: auto; }
@@ -104,7 +105,8 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 .item-text { display: flex; flex-direction: column; min-width: 0; }
 .item-label { font-size: 19px; font-weight: 500; transition: font-size var(--t) var(--ease); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .item-sub { font-size: 13.5px; color: var(--ink-dim); height: 0; opacity: 0; overflow: hidden; transition: opacity var(--t); white-space: nowrap; text-overflow: ellipsis; }
-.item.is-focus .item-icon { transform: scale(1.25); filter: drop-shadow(0 0 8px rgba(255,255,255,.7)); }
+.item-icon { filter: drop-shadow(0 2px 2px rgba(0,0,0,.3)); }
+.item.is-focus .item-icon { transform: scale(1.25); filter: drop-shadow(0 2px 2px rgba(0,0,0,.3)) drop-shadow(0 0 8px rgba(255,255,255,.55)); }
 .item.is-focus .item-label { font-size: 23px; text-shadow: var(--glow), 0 1px 3px rgba(0,0,0,.35); }
 .item.is-focus .item-sub { height: auto; opacity: 1; margin-top: 2px; }
 .item:hover .item-label { text-shadow: var(--glow); }
@@ -252,11 +254,18 @@ html.intro .boot {
 .boot.name-off .boot-logo { opacity: 0; transition: opacity 600ms ease; }
 .boot-name {
   font-family: 'Syncopate', var(--font); font-weight: 400;
-  font-size: clamp(18px, 2.5vw, 34px); letter-spacing: .04em;
+  font-size: clamp(16px, 2.2vw, 30px); letter-spacing: .06em;
   color: #fff; white-space: nowrap;
-  text-shadow: 0 0 18px rgba(255,255,255,.25);
 }
-.boot-sub { font-size: clamp(10px, .9vw, 12px); letter-spacing: .12em; color: rgba(255,255,255,.7); }
+/* drawn lettering: thin, wide, rounded (js/logotype.js) */
+.boot-name.is-drawn { display: block; line-height: 0; color: #f4f4f8; filter: drop-shadow(0 0 10px rgba(255,255,255,.25)); }
+.boot-name.is-drawn svg { height: clamp(18px, 3.1vw, 44px); width: auto; max-width: 80vw; }
+/* subtitle under the lettering, in a plain sans, like the console's small product name */
+.boot-sub {
+  font-family: 'Helvetica Neue', Arial, var(--font); font-weight: 500;
+  font-size: clamp(10px, 1.05vw, 15px); letter-spacing: .01em;
+  color: rgba(255,255,255,.88); margin-right: 18%;
+}
 .boot-skip {
   position: absolute; left: 0; right: 0; bottom: max(26px, env(safe-area-inset-bottom)); margin: 0;
   text-align: center; font-size: 12px; color: rgba(255,255,255,.3);
@@ -264,7 +273,8 @@ html.intro .boot {
 @media (max-width: 700px) {
   .boot-logo { right: 50%; transform: translateX(50%); align-items: center; }
   .boot.name-on .boot-logo { transform: translateX(50%); }
-  .boot-name { font-size: 4.6vw; }
+  .boot-name.is-drawn svg { height: auto; width: 78vw; }
+  .boot-sub { margin-right: 0; }
 }
 
 /* the UI waits until the boot finishes */
@@ -281,3 +291,23 @@ html.intro-reveal .cat { animation: cat-in 700ms cubic-bezier(.2,.8,.2,1) both; 
 html.intro-skip .boot { transition-duration: 200ms; }
 html.intro-skip .hud, html.intro-skip .corner, html.intro-skip .controls { transition: opacity 220ms ease; }
 html.intro-skip .cat { animation: none; }
+
+/* ── Retro filter: soft, slightly blurry old-console picture ── */
+html.retro #wave { filter: saturate(.92) contrast(.96); }
+/* text and icons: a touch of blur plus a soft bloom */
+html.retro .xmb, html.retro .hud, html.retro .corner, html.retro .controls, html.retro .boot-logo { filter: blur(.45px); }
+html.retro .boot.name-on .boot-logo { filter: blur(.45px); }
+html.retro .item-label, html.retro .cat-label, html.retro .badge-text, html.retro .clock {
+  text-shadow: 0 0 6px rgba(255,255,255,.35), 0 1px 3px rgba(0,0,0,.35);
+}
+html.retro .panel-body { filter: blur(.2px); }        /* panels stay readable */
+/* screen overlay: faint scanlines, grain and darkened corners */
+html.retro body::after {
+  content: ''; position: fixed; inset: 0; z-index: 30; pointer-events: none;
+  background:
+    radial-gradient(ellipse at center, transparent 55%, rgba(0,0,0,.38) 100%),
+    repeating-linear-gradient(0deg, rgba(0,0,0,.07) 0 1px, transparent 1px 3px),
+    url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 .5 0'/></filter><rect width='100%' height='100%' filter='url(%23n)' opacity='.09'/></svg>");
+  mix-blend-mode: normal;
+}
+@media print { html.retro body::after { display: none; } }

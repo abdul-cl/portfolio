@@ -23,6 +23,7 @@ const store = {
   set(k, v) { try { localStorage.setItem(k, v); } catch {} },
 };
 const osReduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+let retro = store.get('xmb.retro') !== '0';
 let reduceMotion = store.get('xmb.reduceMotion') === null ? osReduced : store.get('xmb.reduceMotion') === '1';
 let themeId = THEMES.some((t) => t.id === store.get('xmb.theme')) ? store.get('xmb.theme') : THEMES[0].id;
 const theme = () => THEMES.find((t) => t.id === themeId);
@@ -31,6 +32,7 @@ const introOn = document.documentElement.classList.contains('intro');
 const wave = startWave($('wave'), {
   a: theme().a, b: theme().b, reduced: reduceMotion,
   bg: introOn ? 0 : 1, ribbons: introOn ? 0 : 1,   // the boot intro fades these up
+  retro,
 });
 
 function applyTheme() {
@@ -40,6 +42,11 @@ function applyTheme() {
   document.querySelector('meta[name="theme-color"]')?.setAttribute('content', t.a);
   wave.setColors(t.a, t.b);
   setItemState(catsEl, 'theme', t.label);
+}
+function applyRetro() {
+  document.documentElement.classList.toggle('retro', retro);
+  wave.setRetro(retro);
+  setItemState(catsEl, 'retro', retro ? 'On' : 'Off');
 }
 function applyMotion() {
   document.documentElement.classList.toggle('reduce-motion', reduceMotion);
@@ -74,6 +81,7 @@ let closing = false;            // history.back() sent, popstate not yet arrived
 renderMenu(catsEl, cats);
 applyTheme();
 applyMotion();
+applyRetro();
 
 const currentItem = () => cats[state.cat].items[state.item];
 
@@ -187,6 +195,12 @@ function activate() {
       applyMotion();
       showToast(reduceMotion ? 'Reduce motion is on. The waves will hold still.' : 'Reduce motion is off.',
         { icon: ICONS.motion, ms: 2600 });
+      return;
+    }
+    if (item.action === 'retro') {
+      retro = !retro;
+      store.set('xmb.retro', retro ? '1' : '0');
+      applyRetro();
       return;
     }
     if (item.action === 'hint') return showToast(controlsHint());

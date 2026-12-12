@@ -1,16 +1,15 @@
-// Console-style boot intro. Black screen → name card → light sweep as the
-// waves and menu fade in. Skippable with any key, click or tap.
+// Console-style boot. Black screen → a thin line of light draws across the
+// middle → it blooms into a flash → the waves and menu appear behind it.
+// Skippable with any key, click or tap.
 // Whether it plays is decided by the inline script in index.html (html.intro).
 
 const root = document.documentElement;
 const wait = (ms) => new Promise((r) => setTimeout(r, ms));
 
-export function playIntro(owner) {
+export function playIntro() {
   if (!root.classList.contains('intro')) return Promise.resolve();
 
   const boot = document.getElementById('boot');
-  document.getElementById('boot-name').textContent = owner.name;
-  document.getElementById('boot-sub').textContent = owner.role.split('·')[0].trim();
   if (matchMedia('(hover: none)').matches) document.getElementById('boot-skip').textContent = 'Tap to skip';
 
   let skipped = false;
@@ -40,12 +39,12 @@ export function playIntro(owner) {
   addEventListener('pointerdown', onSkip, true);
 
   (async () => {
-    await wait(350);   if (skipped) return;
-    boot.classList.add('card-on');          // name fades in
-    await wait(1700);  if (skipped) return;
-    boot.classList.add('card-off');         // and out
-    await wait(650);   if (skipped) return;
-    root.classList.add('intro-reveal');     // waves + sweep + menu
+    await wait(500);   if (skipped) return;
+    boot.classList.add('line-on');      // thin line draws out from the centre
+    await wait(1300);  if (skipped) return;
+    boot.classList.add('bloom');        // it swells into a flash of light
+    await wait(450);   if (skipped) return;
+    root.classList.add('intro-reveal'); // flash fades to the waves; menu slides in
     await wait(1500);  if (skipped) return;
     cleanup();
   })();

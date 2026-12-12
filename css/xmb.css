@@ -241,16 +241,26 @@ html.intro .boot {
   transition: opacity 900ms ease;
 }
 html.intro .boot-sweep { display: block; }
-.boot-card {
-  display: flex; flex-direction: column; align-items: center; gap: 12px;
-  text-align: center;
-  opacity: 0; letter-spacing: .01em; filter: blur(2px);
-  transition: opacity 700ms ease, letter-spacing 2200ms cubic-bezier(.2,.7,.2,1), filter 700ms ease;
+.boot-light { position: absolute; inset: 0; display: grid; place-items: center; pointer-events: none; }
+/* the hairline of light */
+.boot-line {
+  position: absolute; top: 50%; left: 0; right: 0; height: 2px; margin-top: -1px;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,.35) 15%, #fff 50%, rgba(255,255,255,.35) 85%, transparent);
+  box-shadow: 0 0 12px 2px rgba(180,215,255,.8), 0 0 40px 6px rgba(120,170,255,.45);
+  transform: scaleX(0); opacity: 0;
+  transition: transform 1300ms cubic-bezier(.3,.7,.2,1), opacity 500ms ease;
 }
-.boot.card-on .boot-card { opacity: 1; letter-spacing: .09em; filter: none; }
-.boot.card-off .boot-card { opacity: 0; transition-duration: 500ms, 2200ms, 500ms; }
-.boot-name { font-weight: 300; font-size: clamp(22px, 3.2vw, 34px); color: #fff; text-shadow: 0 0 24px rgba(255,255,255,.35); }
-.boot-sub { font-weight: 300; font-size: 14px; letter-spacing: .18em; color: rgba(255,255,255,.5); }
+.boot.line-on .boot-line { transform: scaleX(1); opacity: 1; animation: shimmer 900ms ease-in-out 600ms infinite alternate; }
+@keyframes shimmer { from { filter: brightness(1); } to { filter: brightness(1.6); } }
+/* the bloom: a wide soft flash around the line */
+.boot-glow {
+  position: absolute; top: 50%; left: 50%; width: 140vw; height: 70vh;
+  transform: translate(-50%, -50%) scaleY(.02); opacity: 0;
+  background: radial-gradient(ellipse at center, rgba(255,255,255,.95), rgba(170,205,255,.55) 30%, rgba(60,110,220,0) 70%);
+  transition: transform 700ms cubic-bezier(.2,.8,.2,1), opacity 450ms ease;
+}
+.boot.bloom .boot-glow { transform: translate(-50%, -50%) scaleY(1); opacity: 1; }
+.boot.bloom .boot-line { opacity: 0; transition: opacity 500ms ease; }
 .boot-skip {
   position: absolute; bottom: max(26px, env(safe-area-inset-bottom)); margin: 0;
   font-size: 12px; color: rgba(255,255,255,.3);

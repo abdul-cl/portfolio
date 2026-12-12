@@ -287,7 +287,7 @@ if (state.open) {
 } else {
   render();
 }
-playIntro(owner).then(() => {
+playIntro().then(() => {
   focusedItemEl(catsEl, state)?.focus({ preventScroll: true });
   maybeShowFirstVisitHint();
 });

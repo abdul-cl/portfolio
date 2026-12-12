@@ -27,7 +27,11 @@ let reduceMotion = store.get('xmb.reduceMotion') === null ? osReduced : store.ge
 let themeId = THEMES.some((t) => t.id === store.get('xmb.theme')) ? store.get('xmb.theme') : THEMES[0].id;
 const theme = () => THEMES.find((t) => t.id === themeId);
 
-const wave = startWave($('wave'), { a: theme().a, b: theme().b, reduced: reduceMotion });
+const introOn = document.documentElement.classList.contains('intro');
+const wave = startWave($('wave'), {
+  a: theme().a, b: theme().b, reduced: reduceMotion,
+  bg: introOn ? 0 : 1, ribbons: introOn ? 0 : 1,   // the boot intro fades these up
+});
 
 function applyTheme() {
   const t = theme();
@@ -287,7 +291,7 @@ if (state.open) {
 } else {
   render();
 }
-playIntro().then(() => {
+playIntro({ wave, owner }).then(() => {
   focusedItemEl(catsEl, state)?.focus({ preventScroll: true });
   maybeShowFirstVisitHint();
 });

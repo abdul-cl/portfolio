@@ -21,6 +21,9 @@ export function startWave(canvas, opts) {
   const ctx = canvas.getContext('2d');
   let a = hexToRgb(opts.a), b = hexToRgb(opts.b);
   let reduced = !!opts.reduced;
+  // Boot intro controls: bg 0 = black background, 1 = theme colour; ribbons = wave opacity.
+  let bgMix = opts.bg ?? 1, ribbons = opts.ribbons ?? 1;
+  const dim = (c, k) => mix(c, [0, 0, 0], 1 - (1 - k) * bgMix);
   let w = 0, h = 0, dpr = 1, raf = 0, t0 = performance.now();
 
   function resize() {
@@ -42,15 +45,15 @@ export function startWave(canvas, opts) {
   function draw(t) {
     // background: deep at top and bottom, brighter band through the middle
     const g = ctx.createLinearGradient(0, 0, 0, h);
-    g.addColorStop(0, rgb(mix(a, [0, 0, 0], 0.35)));
-    g.addColorStop(0.55, rgb(mix(a, b, 0.38)));
-    g.addColorStop(1, rgb(mix(a, [0, 0, 0], 0.5)));
+    g.addColorStop(0, rgb(dim(a, 0.35)));
+    g.addColorStop(0.55, rgb(dim(mix(a, b, 0.38), 0)));
+    g.addColorStop(1, rgb(dim(a, 0.5)));
     ctx.fillStyle = g;
     ctx.fillRect(0, 0, w, h);
 
     // soft light bloom behind the waves
     const rg = ctx.createRadialGradient(w * 0.35, h * 0.55, 0, w * 0.35, h * 0.55, Math.max(w, h) * 0.7);
-    rg.addColorStop(0, rgb(b, 0.18));
+    rg.addColorStop(0, rgb(b, 0.18 * bgMix));
     rg.addColorStop(1, rgb(b, 0));
     ctx.fillStyle = rg;
     ctx.fillRect(0, 0, w, h);
@@ -62,14 +65,14 @@ export function startWave(canvas, opts) {
       for (let x = w + step; x >= 0; x -= step) ctx.lineTo(x, y(x, r, t * 1.05, r.width / 2) );
       ctx.closePath();
       const fg = ctx.createLinearGradient(0, h * 0.4, 0, h * 0.75);
-      fg.addColorStop(0, `rgba(255,255,255,${r.alpha * 1.4})`);
-      fg.addColorStop(1, `rgba(255,255,255,${r.alpha * 0.3})`);
+      fg.addColorStop(0, `rgba(255,255,255,${r.alpha * 1.4 * ribbons})`);
+      fg.addColorStop(1, `rgba(255,255,255,${r.alpha * 0.3 * ribbons})`);
       ctx.fillStyle = fg;
       ctx.fill();
 
       ctx.beginPath();
       for (let x = 0; x <= w + step; x += step) ctx.lineTo(x, y(x, r, t, -r.width / 2));
-      ctx.strokeStyle = `rgba(255,255,255,${Math.min(0.5, r.alpha * 2.2)})`;
+      ctx.strokeStyle = `rgba(255,255,255,${Math.min(0.5, r.alpha * 2.2) * ribbons})`;
       ctx.lineWidth = 1;
       ctx.stroke();
     }
@@ -95,5 +98,6 @@ export function startWave(canvas, opts) {
   return {
     setColors(na, nb) { a = hexToRgb(na); b = hexToRgb(nb); if (reduced) draw(6); },
     setReduced(v) { reduced = !!v; run(); },
+    setBoot({ bg = bgMix, ribbons: rb = ribbons } = {}) { bgMix = bg; ribbons = rb; if (reduced) draw(6); },
   };
 }

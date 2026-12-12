@@ -232,66 +232,52 @@ html.reduce-motion { --t: 0ms; }
 html.reduce-motion .panel, html.reduce-motion .toast { transition-duration: 0ms; }
 html.booting * { transition: none !important; }
 
-/* ── Boot intro ────────────────────────────────────── */
-.boot, .boot-sweep { display: none; }
+/* ── Boot intro (follows the PS3 startup; see js/intro.js) ── */
+.boot { display: none; }
+html.intro body { background: #000; }            /* no colour flash before the canvas paints */
 html.intro .boot {
-  display: grid; place-items: center;
+  display: block;
   position: fixed; inset: 0; z-index: 20;
-  background: #000;
-  transition: opacity 900ms ease;
+  pointer-events: none;
+  transition: opacity 700ms ease;
 }
-html.intro .boot-sweep { display: block; }
-.boot-light { position: absolute; inset: 0; display: grid; place-items: center; pointer-events: none; }
-/* the hairline of light */
-.boot-line {
-  position: absolute; top: 50%; left: 0; right: 0; height: 2px; margin-top: -1px;
-  background: linear-gradient(90deg, transparent, rgba(255,255,255,.35) 15%, #fff 50%, rgba(255,255,255,.35) 85%, transparent);
-  box-shadow: 0 0 12px 2px rgba(180,215,255,.8), 0 0 40px 6px rgba(120,170,255,.45);
-  transform: scaleX(0); opacity: 0;
-  transition: transform 1300ms cubic-bezier(.3,.7,.2,1), opacity 500ms ease;
+/* name sits to the right of centre, on the wave, like the console's logo */
+.boot-logo {
+  position: absolute; top: 50%; right: 9vw;
+  display: flex; flex-direction: column; align-items: flex-end; gap: 8px;
+  opacity: 0; filter: blur(6px); transform: translateX(14px);
+  transition: opacity 1100ms ease, filter 1100ms ease, transform 1600ms cubic-bezier(.2,.7,.2,1);
 }
-.boot.line-on .boot-line { transform: scaleX(1); opacity: 1; animation: shimmer 900ms ease-in-out 600ms infinite alternate; }
-@keyframes shimmer { from { filter: brightness(1); } to { filter: brightness(1.6); } }
-/* the bloom: a wide soft flash around the line */
-.boot-glow {
-  position: absolute; top: 50%; left: 50%; width: 140vw; height: 70vh;
-  transform: translate(-50%, -50%) scaleY(.02); opacity: 0;
-  background: radial-gradient(ellipse at center, rgba(255,255,255,.95), rgba(170,205,255,.55) 30%, rgba(60,110,220,0) 70%);
-  transition: transform 700ms cubic-bezier(.2,.8,.2,1), opacity 450ms ease;
+.boot.name-on .boot-logo { opacity: 1; filter: none; transform: none; }
+.boot.name-off .boot-logo { opacity: 0; transition: opacity 600ms ease; }
+.boot-name {
+  font-family: 'Syncopate', var(--font); font-weight: 400;
+  font-size: clamp(18px, 2.5vw, 34px); letter-spacing: .04em;
+  color: #fff; white-space: nowrap;
+  text-shadow: 0 0 18px rgba(255,255,255,.25);
 }
-.boot.bloom .boot-glow { transform: translate(-50%, -50%) scaleY(1); opacity: 1; }
-.boot.bloom .boot-line { opacity: 0; transition: opacity 500ms ease; }
+.boot-sub { font-size: clamp(10px, .9vw, 12px); letter-spacing: .12em; color: rgba(255,255,255,.7); }
 .boot-skip {
-  position: absolute; bottom: max(26px, env(safe-area-inset-bottom)); margin: 0;
-  font-size: 12px; color: rgba(255,255,255,.3);
+  position: absolute; left: 0; right: 0; bottom: max(26px, env(safe-area-inset-bottom)); margin: 0;
+  text-align: center; font-size: 12px; color: rgba(255,255,255,.3);
+}
+@media (max-width: 700px) {
+  .boot-logo { right: 50%; transform: translateX(50%); align-items: center; }
+  .boot.name-on .boot-logo { transform: translateX(50%); }
+  .boot-name { font-size: 4.6vw; }
 }
 
-/* the UI waits behind the black screen */
+/* the UI waits until the boot finishes */
 html.intro .hud, html.intro .xmb, html.intro .corner, html.intro .controls { opacity: 0; }
-
-/* reveal: black lifts, light sweeps across the waves, menu slides in */
-html.intro-reveal .boot { opacity: 0; pointer-events: none; }
+html.intro-reveal .boot { opacity: 0; }
 html.intro-reveal .hud, html.intro-reveal .corner, html.intro-reveal .controls {
-  opacity: 1; transition: opacity 700ms ease 700ms;
+  opacity: 1; transition: opacity 700ms ease 500ms;
 }
 html.intro-reveal .xmb { opacity: 1; }
-html.intro-reveal .cat { animation: cat-in 700ms cubic-bezier(.2,.8,.2,1) both; animation-delay: calc(350ms + var(--i, 0) * 70ms); }
+html.intro-reveal .cat { animation: cat-in 700ms cubic-bezier(.2,.8,.2,1) both; animation-delay: calc(150ms + var(--i, 0) * 70ms); }
 @keyframes cat-in { from { opacity: 0; transform: translateX(60px); } to { opacity: 1; transform: none; } }
 
-.boot-sweep {
-  position: fixed; top: 38%; left: 0; z-index: 1; width: 45vw; height: 40vh;
-  background: radial-gradient(ellipse at center, rgba(255,255,255,.55), rgba(255,255,255,0) 65%);
-  mix-blend-mode: screen; opacity: 0; pointer-events: none;
-  transform: translateX(-50vw);
-}
-html.intro-reveal .boot-sweep { animation: sweep 1400ms cubic-bezier(.4,0,.2,1) forwards; }
-@keyframes sweep {
-  0% { opacity: 0; transform: translateX(-50vw); }
-  25% { opacity: 1; }
-  100% { opacity: 0; transform: translateX(110vw); }
-}
-
 /* skipping: everything snaps in quickly */
-html.intro-skip .boot { transition-duration: 220ms; }
+html.intro-skip .boot { transition-duration: 200ms; }
 html.intro-skip .hud, html.intro-skip .corner, html.intro-skip .controls { transition: opacity 220ms ease; }
-html.intro-skip .cat, html.intro-skip .boot-sweep { animation: none; }
+html.intro-skip .cat { animation: none; }

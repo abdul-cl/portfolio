@@ -26,5 +26,7 @@ node --test tests/
 - `/p/carescout.html`, `/p/gridcast.html`: per-project links with their own previews; they open the project inside the menu
 
 ## Deploy
-Any static host works: GitHub Pages (push the repo, enable Pages) or Vercel/Netlify (import the repo, no build command).
+Any static host works: GitHub Pages (push the repo, enable Pages) or Vercel/Netlify (import the repo, framework preset "Other").
+There is deliberately no `build` script in `package.json`: Vercel would run it and then look for a `public/` folder.
+The generated pages are committed, so run `node tools/build.mjs` (or `npm run pages`) yourself before pushing content changes.
 Set `siteUrl` in `js/content.js` to the live URL, then rerun the build so share previews point at it.
